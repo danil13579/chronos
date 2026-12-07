@@ -1,0 +1,78 @@
+:root {
+  color-scheme: dark;
+  --bg: #15191d;
+  --panel: #22282d;
+  --surface: #2d353a;
+  --text: #f1f0ea;
+  --muted: #a6afb2;
+  --line: #394147;
+  --green: #a8c5b5;
+  --warm: #d5a77d;
+  --blue: #84afc0;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+.wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+a { color: var(--green); text-underline-offset: .22em; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+header .wrap, footer .wrap {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .6rem 1.6rem; padding-block: 1.15rem; border-bottom: 1px solid var(--line);
+}
+footer .wrap { border-bottom: 0; border-top: 1px solid var(--line); }
+nav, .actions { display: flex; flex-wrap: wrap; gap: .85rem 1.2rem; align-items: center; }
+.brand { letter-spacing: .15em; font-weight: 750; text-decoration: none; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 7vw, 5rem); letter-spacing: -.055em; }
+h2 { font-size: clamp(1.7rem, 4vw, 3rem); letter-spacing: -.045em; }
+h3 { font-size: clamp(1.1rem, 2.5vw, 1.65rem); letter-spacing: -.02em; }
+p { color: var(--muted); max-width: 65ch; }
+p + p { margin-top: 1em; }
+section { padding-block: clamp(2.4rem, 7vw, 5rem); border-bottom: 1px solid var(--line); }
+section:last-child { border-bottom: 0; }
+.hero, .story-layout { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(1.5rem, 5vw, 4.5rem); }
+.hero { align-items: center; }
+.hero > div { container-type: inline-size; min-width: 0; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-size: min(5.5rem, 18cqi); white-space: nowrap; }
+.section-copy strong { color: var(--text); }
+.hero p, .intro { font-size: clamp(1.05rem, 2vw, 1.25rem); }
+.hero p, .actions, .intro, .section-copy { margin-top: 1.15rem; }
+.action { background: var(--green); color: var(--bg); padding: .65rem .95rem; font-weight: 700; text-decoration: none; }
+.action:hover { background: var(--text); color: var(--bg); }
+.shot { min-width: 0; max-width: 30rem; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+figcaption { margin-top: .55rem; font-size: .85rem; color: var(--muted); }
+.features { margin: 1.3rem 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+.features div { padding: .85rem 0; border-top: 1px solid var(--line); }
+.features dt { font-weight: 700; }
+.features dd { color: var(--muted); margin: .2rem 0 0; }
+.stage { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr); gap: 1rem 2rem; border-top: 1px solid var(--line); }
+.stage:first-of-type { margin-top: 1.6rem; }
+.stage h3 { padding-top: 1.35rem; color: var(--warm); font-size: 1.05rem; }
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries li { border-bottom: 1px solid var(--line); padding: 1.2rem 0; }
+.entries li:last-child { border-bottom: 0; }
+time { color: var(--warm); font-size: .88rem; }
+.entries h4 { margin: .2rem 0; font-size: clamp(1.12rem, 2.8vw, 1.55rem); font-weight: 700; }
+.entries p { margin-top: .3rem; }
+.story-head { padding-block: clamp(2rem, 6vw, 4rem); border-bottom: 1px solid var(--line); }
+.story-head time { display: block; margin-bottom: .85rem; }
+.story-layout { padding-block: clamp(1.7rem, 5vw, 3.75rem); align-items: start; }
+.story-copy { font-size: 1.08rem; }
+.story-copy p:first-child { color: var(--text); }
+.story-links { padding-block: 1.25rem; border-top: 1px solid var(--line); }
+@media (max-width: 44rem) {
+  .hero, .story-layout, .features, .stage { grid-template-columns: minmax(0, 1fr); }
+  .stage { gap: 0; }
+  .stage h3 { padding-top: .95rem; }
+  .story-head h1 { overflow-wrap: anywhere; }
+}
+.morning { margin-top: 1.5rem; max-width: 46rem; }
+.morning-scale { display: grid; grid-template-columns: 4fr 1fr 3fr; height: .6rem; margin-block: .6rem; gap: 2px; }
+.morning-scale span { background: var(--green); }
+.morning-scale span:nth-child(2) { background: var(--warm); }
+.morning-scale span:nth-child(3) { background: var(--blue); }
+.morning p { font-size: .9rem; }
